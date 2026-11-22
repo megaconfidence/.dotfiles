@@ -2,38 +2,50 @@
   "$schema": "https://opencode.ai/config.json",
   "shell": "/bin/zsh",
   "share": "disabled",
-  "permission": {
-    "external_directory": {
-      "~/tmp/**": "allow",
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "~/tmp/**",
+      "effect": "allow",
     },
-  },
+    {
+      "action": "chrome_*",
+      "resource": "*",
+      "effect": "allow",
+    },
+  ],
   "mcp": {
-    "firefox": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@mozilla/firefox-devtools-mcp@latest",
-        "--tool-preset developer",
-      ],
-      "enabled": false,
-    },
-    "chrome": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--autoConnect",
-        "--no-usage-statistics",
-      ],
-      "enabled": true,
-    },
-    "executor": {
-      "type": "local",
-      "command": ["executor", "mcp"],
-      "environment": {},
-      "enabled": true,
+    "servers": {
+      "chrome": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--browserUrl",
+          "http://127.0.0.1:9222",
+          "--no-usage-statistics",
+        ],
+      },
+      "firefox": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@mozilla/firefox-devtools-mcp@latest",
+          "--tool-preset",
+          "developer",
+        ],
+        "disabled": true,
+      },
+      "executor": {
+        "type": "local",
+        "command": ["executor", "mcp"],
+      },
+      "executor-remote": {
+        "type": "remote",
+        "url": "https://executor.confidence.house/mcp",
+      },
     },
   },
   "provider": {
