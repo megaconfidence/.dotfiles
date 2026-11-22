@@ -128,11 +128,11 @@ fi
 # Enable vi mode
 set -o vi
 # >>> Mistral >>>
-export PATH="/Users/megaconfidence/.mistral/bin:$PATH"
+export PATH="$HOME/.mistral/bin:$PATH"
 # <<< Mistral <<<
 
 # bun completions
-[ -s "/Users/megaconfidence/.bun/_bun" ] && source "/Users/megaconfidence/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"

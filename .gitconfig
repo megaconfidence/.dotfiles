@@ -17,4 +17,4 @@
 [mergetool]
 	keepBackup = false
 [include]
-	path = /Users/megaconfidence/.local/share/cloudflare-warp-certs/gitconfig
+	path = ~/.local/share/cloudflare-warp-certs/gitconfig
