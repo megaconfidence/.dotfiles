@@ -7,4 +7,9 @@ if [[ -d "$HOME/.local/bin" ]]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-alias rm='safe-rm'
+# `rm` is routed to safe-rm (trash) by the ~/.local/bin/rm symlink, so the
+# behaviour is identical in interactive and non-interactive shells and in
+# bash/sh scripts. Use /bin/rm for a permanent delete.
+if [[ -x "$HOME/.local/bin/safe-rm" && ! -e "$HOME/.local/bin/rm" ]]; then
+  ln -sf safe-rm "$HOME/.local/bin/rm" 2>/dev/null
+fi
