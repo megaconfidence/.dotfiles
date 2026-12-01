@@ -113,4 +113,7 @@
       },
     },
   },
+  "plugin": [
+    "/home/megaconfidence/.hindsight/coding-agents"
+  ],
 }
